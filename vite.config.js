@@ -9,7 +9,6 @@ export default defineConfig({
   },
   base: '/coach-app/',
   server: {
-    host: '0.0.0.0',
     port: 8765,
     proxy: {
       '/api': 'http://localhost:3000'

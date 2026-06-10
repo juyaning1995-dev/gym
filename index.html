@@ -4,9 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>教练预约系统</title>
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
 </head>
 <body>
   <div id="app"></div>
   <script type="module" src="/src/main.js"></script>
+  <script>
+    // Auto-click tab for bookings page capture
+    if (location.pathname.includes('/user/bookings')) {
+      var tabMap = { all: 0, pending: 1, active: 2, done: 3, abnormal: 4 };
+      var params = new URLSearchParams(location.search);
+      var targetTab = params.get('tab') || 'all';
+      var tabIndex = tabMap[targetTab] || 0;
+      setTimeout(function() {
+        var tabs = document.querySelectorAll('.booking-tab');
+        if (tabs[tabIndex]) tabs[tabIndex].click();
+      }, 800);
+    }
+  </script>
 </body>
 </html>

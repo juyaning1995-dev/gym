@@ -8,10 +8,13 @@ const cleared = ref('')
 const P = 'coachSplitProject_'
 const coachKeys = ['courses', 'workTimes', 'schedules', 'coachProfile', 'storeInfo']
 const userKeys = ['userProducts', 'userBookings', 'userContracts']
+const bizKeys = ['orders', 'userProducts', 'userBookings', 'userContracts', 'expenses', 'manualIncomes']
 
 function clearData(type) {
   if (type === 'all') {
     Object.keys(localStorage).filter(k => k.startsWith(P)).forEach(k => localStorage.removeItem(k))
+  } else if (type === 'biz') {
+    bizKeys.forEach(k => localStorage.removeItem(P + k))
   } else {
     const keys = type === 'coach' ? coachKeys : userKeys
     keys.forEach(k => localStorage.removeItem(P + k))
@@ -24,7 +27,7 @@ function clearData(type) {
   <div class="entry-shell">
     <div class="entry-head">
       <div class="entry-title">预约演示项目</div>
-      <div class="entry-sub">教练端和用户端使用同一套课程、排班、预约数据，但各自的停留页面和草稿状态独立保存。</div>
+      <div class="entry-sub">教练端、用户端、门店端、平台端使用同一套课程、排班、预约数据，但各自的操作页面独立进入。</div>
     </div>
     <div class="entry-grid">
       <div class="entry-card" @click="router.push('/coach')">
@@ -39,10 +42,23 @@ function clearData(type) {
         <p>用户端预约、时段选择、预约确认、我的预约记录在这里独立演示。</p>
         <div class="entry-jump">进入用户端 ›</div>
       </div>
+      <div class="entry-card" @click="router.push('/store')">
+        <span class="entry-tag entry-tag-store">Store App</span>
+        <h2>门店端</h2>
+        <p>门店收支明细、手动录入、收入支出流水和门店账本从这里独立进入。</p>
+        <div class="entry-jump">进入门店端 ›</div>
+      </div>
+      <div class="entry-card" @click="router.push('/platform')">
+        <span class="entry-tag entry-tag-platform">Platform App</span>
+        <h2>平台端</h2>
+        <p>平台分账概览、收入构成、渠道分析、门店表现等运营数据监控。</p>
+        <div class="entry-jump">进入平台端 ›</div>
+      </div>
     </div>
     <div class="entry-clear">
       <div class="entry-clear-title">清空数据</div>
       <div class="entry-clear-btns">
+        <button class="entry-clear-btn" @click="clearData('biz')" style="border-color:#2a4a3a;color:#4ade80">清空业务数据</button>
         <button class="entry-clear-btn" @click="clearData('coach')">清空教练端</button>
         <button class="entry-clear-btn" @click="clearData('user')">清空用户端</button>
         <button class="entry-clear-btn danger" @click="clearData('all')">清空全部</button>
@@ -125,6 +141,14 @@ function clearData(type) {
 .entry-tag-user {
   background: rgba(248, 201, 0, 0.12);
   color: #F8C900;
+}
+.entry-tag-store {
+  background: rgba(34, 197, 94, 0.12);
+  color: #4ade80;
+}
+.entry-tag-platform {
+  background: rgba(66, 165, 245, 0.12);
+  color: #42A5F5;
 }
 .entry-clear {
   margin-top: 28px;

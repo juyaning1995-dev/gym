@@ -4,10 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>教练预约系统</title>
-  <script type="module" crossorigin src="/coach-app/assets/index-DdrLiQVG.js"></script>
-  <link rel="stylesheet" crossorigin href="/coach-app/assets/index-DrMtpnPp.css">
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+  <script type="module" crossorigin src="/coach-app/assets/index-D19JR8p5.js"></script>
+  <link rel="stylesheet" crossorigin href="/coach-app/assets/index-BoEi8gWK.css">
 </head>
 <body>
   <div id="app"></div>
+  <script>
+    // Auto-click tab for bookings page capture
+    if (location.pathname.includes('/user/bookings')) {
+      var tabMap = { all: 0, pending: 1, active: 2, done: 3, abnormal: 4 };
+      var params = new URLSearchParams(location.search);
+      var targetTab = params.get('tab') || 'all';
+      var tabIndex = tabMap[targetTab] || 0;
+      setTimeout(function() {
+        var tabs = document.querySelectorAll('.booking-tab');
+        if (tabs[tabIndex]) tabs[tabIndex].click();
+      }, 800);
+    }
+  </script>
 </body>
 </html>

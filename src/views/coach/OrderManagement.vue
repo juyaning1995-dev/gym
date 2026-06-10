@@ -94,7 +94,7 @@ function formatPaidTime(iso) {
       <!-- Order list -->
       <div class="booking-list">
         <template v-if="filteredOrders.length">
-          <div v-for="o in filteredOrders" :key="o.id" class="booking-card">
+          <div v-for="o in filteredOrders" :key="o.id" class="booking-card" style="cursor:pointer" @click="router.push('/coach/orders/' + encodeURIComponent(o.id))">
             <!-- Row 1: order id + status -->
             <div class="booking-card-row1">
               <div class="booking-course-name">{{ o.id }}</div>

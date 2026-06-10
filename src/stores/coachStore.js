@@ -92,7 +92,7 @@ export const useCoachStore = defineStore('coach', () => {
       syncUserProducts()
       return { ok: true, msg: needAudit ? '已提交审核' : '已保存', needAudit }
     }
-    const c = { id: Date.now(), ...data, status: '待审核' }
+    const c = { id: Date.now(), ...data, coachName: coachProfile.value.name || '未命名教练', status: '待审核' }
     courses.value.unshift(c)
     pendingAuditId.value = c.id
     persist()
@@ -321,13 +321,19 @@ export const useCoachStore = defineStore('coach', () => {
   }
 
   // ============ Coach Home Stats ============
+  function coachSplitPct() {
+    const rule = load('platformRule_private', { coachPct: 60 })
+    return rule.coachPct ?? 60
+  }
   function getHomeStats() {
     const tk = todayKey.value
+    const cp = coachSplitPct()
     const todayAll = schedules.value.filter(s => s.date === tk && s.status !== '已取消')
     let todayBooked = 0, todayPendingBooked = 0
     todayAll.forEach(s => { const active = getScheduleActiveMembers(s); todayBooked += active.length; todayPendingBooked += active.filter(m => m.status === '待上课').length })
     const completed = schedules.value.filter(s => s.date === tk && s.status !== '已取消' && getScheduleActiveMembers(s).every(m => ['已完课', '未到场'].includes(m.status)) && getScheduleActiveMembers(s).length > 0)
-    const revenue = completed.reduce((sum, s) => { const c = courses.value.find(x => x.id === s.courseId); return sum + (c ? Number(c.price || 0) : 0) }, 0)
+    const rawRevenue = completed.reduce((sum, s) => { const c = courses.value.find(x => x.id === s.courseId); return sum + (c ? Number(c.price || 0) : 0) }, 0)
+    const revenue = Math.round(rawRevenue * cp / 100)
     return [
       { icon: 'calendarCheck', label: '今日排课', value: todayAll.length, unit: '节', note: todayAll.length ? `${todayAll.length}个课次` : '暂无' },
       { icon: 'chart', label: '今日约课', value: todayBooked, unit: '节', note: todayPendingBooked ? `${todayPendingBooked}节待上课` : '暂无待上课' },
@@ -346,13 +352,15 @@ export const useCoachStore = defineStore('coach', () => {
   }
 
   function getMineStats() {
+    const cp = coachSplitPct()
     const monthKey = `${today.value.getFullYear()}-${String(today.value.getMonth() + 1).padStart(2, '0')}`
     const monthSchedules = schedules.value.filter(s => String(s.date || '').startsWith(monthKey) && s.status !== '已取消')
     const studentCount = getCoachStudentCount()
-    const revenue = monthSchedules.reduce((sum, s) => {
+    const rawRevenue = monthSchedules.reduce((sum, s) => {
       const c = courses.value.find(x => x.id === s.courseId)
       return sum + (c ? Number(c.price || 0) : 0) * Math.max(1, getScheduleActiveMembers(s).length)
     }, 0)
+    const revenue = Math.round(rawRevenue * cp / 100)
     return [
       { value: monthSchedules.length, label: '本月排课', unit: '节' },
       { value: studentCount, label: '学员总数', unit: '人' },

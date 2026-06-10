@@ -29,21 +29,13 @@ const tags = computed(() => {
 })
 
 function startPurchase(course) {
-  const addRemain = Math.max(1, Number(course.hours) || 1)
-  const product = {
-    id: `product-${Date.now()}`,
-    courseId: course.id,
-    name: normalizeUserCourseName(course),
-    type: course.type,
-    remain: addRemain,
-    coachName: coach.coachProfile?.name || '王美丽',
-    store: course.stores || coach.storeInfo?.name || '大明湖店',
-    buyerPhone: '188****0000'
-  }
-  userStore.userProducts.push(product)
-  userStore.persist()
-  userStore.purchaseProductId = product.id
-  userStore.purchaseCourseType = product.type === '一对多' ? 'group' : 'private'
+  const phone = '188****0000'
+  userStore.startPurchase(
+    course,
+    coach.coachProfile?.name || '王美丽',
+    course.stores || coach.storeInfo?.name || '大明湖店',
+    phone
+  )
   router.push('/user/order-confirm')
 }
 

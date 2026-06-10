@@ -21,7 +21,7 @@ window.__toast = showToast
 
 let lastMode = ''
 watch(() => route.path, (path) => {
-  const mode = path.startsWith('/user') ? 'user' : 'coach'
+  const mode = path.startsWith('/user') ? 'user' : (path.startsWith('/platform') || path.startsWith('/store')) ? 'platform' : 'coach'
   document.body.setAttribute('data-app', mode)
   if (mode !== lastMode) {
     lastMode = mode

@@ -22,6 +22,7 @@ export const useUserStore = defineStore('user', () => {
   const pendingBookingAfterContract = ref(load('pendingBookingAfterContract', false))
   const purchaseProductId = ref(load('purchaseProductId', null))
   const purchaseCourseType = ref(load('purchaseCourseType', null))
+  const purchaseOrderId = ref(load('purchaseOrderId', null))
   const selectedTimelineDate = ref('')
   const selectedTimelineScheduleId = ref(null)
   const newBookingId = ref(null)
@@ -42,6 +43,7 @@ export const useUserStore = defineStore('user', () => {
     save('purchaseCourseType', purchaseCourseType.value)
     save('currentUserProductId', currentUserProductId.value)
     save('pendingBookingAfterContract', pendingBookingAfterContract.value)
+    save('purchaseOrderId', purchaseOrderId.value)
   }
 
   function reloadContracts() {
@@ -85,12 +87,20 @@ export const useUserStore = defineStore('user', () => {
     const ts = Date.now()
     const orderId = 'PO' + new Date(ts).toISOString().replace(/[-T:]/g, '').slice(0, 14) + String(ts % 1000).padStart(3, '0')
     const orders = load('orders', [])
+    const rawPrice = course.price
+    let amt = 0
+    if (rawPrice !== undefined && rawPrice !== null && rawPrice !== '') {
+      amt = Number(String(rawPrice).replace(/[^0-9.]/g, '')) || 0
+    }
     orders.unshift({
       id: orderId, courseName: product.name, coachName: coachName,
-      amount: Number(course.price || 0),
+      amount: amt,
       paidAt: new Date(ts).toISOString(),
       buyerName: '', buyerPhone: buyerPhone || '',
-      status: '已支付'
+      status: '已支付',
+      _fromProduct: true,
+      productId: product.id,
+      store: product.store
     })
     save('orders', orders)
     persist()

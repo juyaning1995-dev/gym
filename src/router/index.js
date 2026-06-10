@@ -2,6 +2,27 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 const routes = [
   { path: '/', name: 'Entry', component: () => import('@/views/EntryPage.vue') },
+  // Store routes
+  { path: '/store', name: 'StoreHome', component: () => import('@/views/store/StoreHome.vue') },
+  { path: '/store/detail', name: 'StoreDetail', component: () => import('@/views/platform/PlatformDetail.vue') },
+  { path: '/store/detail/add', name: 'StoreRecordForm', component: () => import('@/views/platform/PlatformRecordForm.vue') },
+  { path: '/store/mine', name: 'StoreMine', component: () => import('@/views/store/StoreMine.vue') },
+  { path: '/store/reimburse', name: 'StoreReimburse', component: () => import('@/views/store/StoreReimburse.vue') },
+  { path: '/store/reimburse/add', name: 'StoreReimburseAdd', component: () => import('@/views/store/StoreReimburseAdd.vue') },
+  { path: '/store/expected-income', name: 'StoreExpectedIncome', component: () => import('@/views/store/StoreExpectedIncome.vue') },
+  { path: '/store/course-audit', name: 'StoreCourseAudit', component: () => import('@/views/store/StoreCourseAudit.vue') },
+  { path: '/store/course-audit/:id', name: 'StoreCourseAuditDetail', component: () => import('@/views/store/StoreCourseAuditDetail.vue') },
+  // Platform routes
+  { path: '/platform', name: 'PlatformHome', component: () => import('@/views/platform/PlatformHome.vue') },
+  { path: '/platform/rules', name: 'PlatformRules', component: () => import('@/views/platform/PlatformRules.vue') },
+  { path: '/platform/rules/:type', name: 'PlatformRuleEdit', component: () => import('@/views/platform/PlatformRuleEdit.vue') },
+  { path: '/platform/channel-rules', name: 'PlatformChannelRules', component: () => import('@/views/platform/PlatformChannelRules.vue') },
+  { path: '/platform/channel-rules/:channel', name: 'PlatformChannelRuleEdit', component: () => import('@/views/platform/PlatformChannelRuleEdit.vue') },
+  { path: '/platform/detail', name: 'PlatformDetailPage', component: () => import('@/views/platform/PlatformDetail.vue') },
+  { path: '/platform/detail/add', name: 'PlatformRecordFormPage', component: () => import('@/views/platform/PlatformRecordForm.vue') },
+  { path: '/platform/mine', name: 'PlatformMine', component: () => import('@/views/platform/PlatformMine.vue') },
+  { path: '/platform/reimburse-audit', name: 'PlatformReimburseAudit', component: () => import('@/views/platform/PlatformReimburseAudit.vue') },
+  { path: '/platform/reimburse-audit/:id', name: 'PlatformReimburseDetail', component: () => import('@/views/platform/PlatformReimburseDetail.vue') },
   // Coach routes
   { path: '/coach', name: 'CoachHome', component: () => import('@/views/coach/CoachHome.vue') },
   { path: '/coach/courses', name: 'CourseList', component: () => import('@/views/coach/CourseList.vue') },
@@ -19,6 +40,7 @@ const routes = [
   { path: '/coach/mine', name: 'MinePage', component: () => import('@/views/coach/MinePage.vue') },
   { path: '/coach/bookings', name: 'BookingManagement', component: () => import('@/views/coach/BookingManagement.vue') },
   { path: '/coach/orders', name: 'OrderManagement', component: () => import('@/views/coach/OrderManagement.vue') },
+  { path: '/coach/orders/:id', name: 'OrderDetail', component: () => import('@/views/coach/OrderDetail.vue') },
   { path: '/coach/students', name: 'StudentManagement', component: () => import('@/views/coach/StudentManagement.vue') },
   { path: '/coach/student/:phone', name: 'MemberDetail', component: () => import('@/views/coach/MemberDetail.vue') },
   { path: '/coach/contracts', name: 'MemberContracts', component: () => import('@/views/coach/MemberContracts.vue') },
@@ -41,7 +63,21 @@ const routes = [
   { path: '/user/contract', name: 'UserContract', component: () => import('@/views/user/UserContract.vue') }
 ]
 
-export default createRouter({
+const TITLE_MAP = [
+  { prefix: '/platform', title: '运营公司' },
+  { prefix: '/store',    title: '门店端' },
+  { prefix: '/coach',    title: '教练端' },
+  { prefix: '/user',     title: '用户端' }
+]
+
+const router = createRouter({
   history: createWebHistory('/coach-app/'),
   routes
 })
+
+router.beforeEach((to) => {
+  const match = TITLE_MAP.find(t => to.path.startsWith(t.prefix))
+  document.title = match ? match.title : '教练预约系统'
+})
+
+export default router

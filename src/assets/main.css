@@ -562,7 +562,7 @@ body[data-app="coach"] .lesson-meta,
 body[data-app="coach"] .full{color:var(--muted-foreground)}
 body[data-app="coach"] .legend{background:rgba(255,255,255,.88);border-top:1px solid var(--border);font-size:12px;color:var(--foreground);backdrop-filter:blur(14px)}
 body[data-app="coach"] #listPage{padding-bottom:120px}
-body[data-app="coach"] #listPage .fab{right:20px;bottom:102px;z-index:34}
+body[data-app="coach"] #listPage .fab{right:20px;bottom:168px;z-index:34}
 body[data-app="coach"] #calendarPage{padding-bottom:158px}
 body[data-app="coach"] #calendarPage .fab{right:20px;top:756px;z-index:34}
 body[data-app="coach"] #calendarPage .legend{position:relative;left:auto;bottom:auto;transform:none;width:100%;height:58px;margin-top:0;padding:0 20px;justify-content:space-between;gap:10px;z-index:auto}
@@ -721,6 +721,135 @@ body[data-app="coach"] .phone-icon{background:var(--muted);border:1px solid var(
 body[data-app="coach"] .menu-card.user-entry{background:var(--accent);border-color:var(--brand);color:var(--brand)}
 body[data-app="coach"] .menu-card.user-entry h3{color:var(--brand)}
 body[data-app="coach"] .menu-card.user-entry p{color:var(--brand);opacity:.7}
+
+/* ========== PLATFORM THEME ========== */
+body[data-app="platform"]{
+  background:var(--background);
+  color:var(--foreground);
+  font-family:var(--font-sans);
+  font-feature-settings:"cv11","ss01","tnum";
+  -webkit-font-smoothing:antialiased;
+}
+body[data-app="platform"] .page,
+body[data-app="platform"] .page.user-page{background:transparent;color:var(--foreground)}
+
+/* header — solid background, no gradient */
+body[data-app="platform"] .phone{overflow:visible;background:var(--background)}
+body[data-app="platform"] .status-bar{background:var(--background);z-index:10}
+body[data-app="platform"] .nav{height:44px;top:32px;position:sticky;background:var(--background);border-bottom:1px solid var(--border);color:var(--foreground);font-size:17px;font-weight:600;z-index:9}
+body[data-app="platform"] .back{color:var(--foreground);border-color:var(--border);background:var(--surface)}
+body[data-app="platform"] .nav-capsule{height:28px;border-radius:14px;background:var(--muted);border-color:var(--border)}
+body[data-app="platform"] .nav-capsule-btn{width:32px;color:var(--foreground)}
+body[data-app="platform"] .nav-capsule-btn svg{width:15px;height:15px}
+body[data-app="platform"] .nav-capsule-divider{height:13px;background:var(--border)}
+
+/* Stat grid */
+body[data-app="platform"] .coach-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);margin-bottom:8px}
+body[data-app="platform"] .coach-stat-box{
+  padding:12px;
+  border-radius:14px;
+  background:var(--surface);
+  border:1px solid var(--card-border);
+  box-shadow:var(--shadow-card);
+  display:flex;flex-direction:column;
+}
+body[data-app="platform"] .coach-stat-title{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+body[data-app="platform"] .coach-stat-icon{
+  width:24px;height:24px;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;flex:none;
+}
+body[data-app="platform"] .coach-stat-icon svg{width:13px;height:13px;stroke-width:1.75}
+body[data-app="platform"] .coach-stat-name{font-size:11px;color:var(--muted-foreground);font-weight:400;white-space:nowrap}
+body[data-app="platform"] .coach-stat-number{font-size:22px;font-weight:600;color:var(--foreground);line-height:1;margin-bottom:4px;font-feature-settings:"tnum"}
+body[data-app="platform"] .coach-stat-number small{font-size:12px;font-weight:400;color:var(--muted-foreground);margin-left:3px}
+body[data-app="platform"] .coach-stat-note{font-size:11px;color:var(--muted-foreground);line-height:1.3}
+body[data-app="platform"] .coach-stat-icon.bg-info{background:var(--info-soft);color:var(--info)}
+body[data-app="platform"] .coach-stat-icon.bg-warning{background:var(--warning-soft);color:var(--warning)}
+body[data-app="platform"] .coach-stat-icon.bg-success{background:var(--success-soft);color:var(--success)}
+
+/* Panel */
+body[data-app="platform"] .coach-panel{
+  background:var(--surface);
+  border:1px solid var(--card-border);
+  border-radius:18px;
+  box-shadow:var(--shadow-card);
+  padding:16px;
+  margin-bottom:10px;
+}
+body[data-app="platform"] .coach-panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+body[data-app="platform"] .coach-panel-title{font-size:15px;font-weight:600;color:var(--foreground)}
+body[data-app="platform"] .coach-panel-link{font-size:12.5px;color:var(--muted-foreground);cursor:pointer}
+
+/* Tabs */
+body[data-app="platform"] .booking-tabs{display:flex;gap:6px;padding:8px 20px 12px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+body[data-app="platform"] .booking-tabs::-webkit-scrollbar{display:none}
+body[data-app="platform"] .booking-tab{flex:none;display:flex;align-items:center;gap:4px;padding:5px 10px;font-size:12px;font-weight:500;color:var(--foreground);opacity:.75;background:var(--surface);border:1px solid var(--border);border-radius:999px;cursor:pointer;white-space:nowrap;transition:opacity .15s}
+body[data-app="platform"] .booking-tab.active{background:var(--brand);color:var(--brand-foreground);border-color:transparent;opacity:1;box-shadow:0 2px 6px -2px color-mix(in oklab,var(--brand) 50%,transparent)}
+
+/* Booking cards (shared with order detail etc) */
+body[data-app="platform"] .booking-list{padding:0 20px 100px}
+body[data-app="platform"] .booking-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,.04);padding:16px;margin-bottom:10px}
+body[data-app="platform"] .booking-card-row1{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px}
+body[data-app="platform"] .booking-course-name{font-size:15px;font-weight:500;color:var(--foreground);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;margin-right:8px}
+body[data-app="platform"] .booking-meta{display:flex;flex-direction:column;gap:6px}
+body[data-app="platform"] .booking-meta-row{display:flex;align-items:center;gap:4px;font-size:12.5px;color:var(--muted-foreground)}
+body[data-app="platform"] .booking-meta-row svg{flex:none;opacity:.55;color:var(--muted-foreground)}
+body[data-app="platform"] .booking-meta-label{flex:none;color:var(--muted-foreground);font-size:12.5px}
+body[data-app="platform"] .booking-meta-text{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+body[data-app="platform"] .booking-class-time{color:var(--brand)}
+body[data-app="platform"] .booking-member-phone{color:var(--muted-foreground);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+
+/* Status badges */
+body[data-app="platform"] .booking-status{display:inline-flex;align-items:center;min-height:24px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:500;white-space:nowrap;flex:none}
+body[data-app="platform"] .booking-status.pending{background:var(--accent);color:var(--brand)}
+body[data-app="platform"] .booking-status.paid{background:var(--success-soft);color:var(--success)}
+body[data-app="platform"] .booking-status.refunded{background:var(--muted);color:var(--muted-foreground)}
+body[data-app="platform"] .booking-status.upcoming{background:var(--accent);color:var(--brand)}
+body[data-app="platform"] .booking-status.ongoing{background:var(--success-soft);color:var(--success)}
+body[data-app="platform"] .booking-status.pending_confirm{background:var(--pending-soft);color:var(--pending)}
+body[data-app="platform"] .booking-status.completed{background:var(--success-soft);color:var(--success)}
+body[data-app="platform"] .booking-status.canceled{background:var(--muted);color:var(--muted-foreground)}
+body[data-app="platform"] .booking-status.no_show{background:var(--warning-soft);color:var(--warning)}
+
+/* Actions */
+body[data-app="platform"] .booking-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;justify-content:flex-end;border-top:1px solid color-mix(in oklab,var(--border) 70%,transparent);padding-top:12px}
+body[data-app="platform"] .booking-action-btn{height:30px;padding:0 14px;border-radius:999px;border:0;font-size:12.5px;font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap;transition:transform .1s}
+body[data-app="platform"] .booking-action-btn:active{transform:scale(.95)}
+body[data-app="platform"] .booking-action-btn.primary{background:var(--brand);color:var(--brand-foreground)}
+body[data-app="platform"] .booking-action-btn.ghost{background:var(--surface);color:var(--foreground);opacity:.8;border:1px solid var(--border)}
+
+/* Empty state */
+body[data-app="platform"] .booking-empty{padding:48px 16px;text-align:center;color:var(--muted-foreground);font-size:13px;background:var(--surface);border:1px solid var(--border);border-radius:16px}
+
+/* Bottom nav */
+body[data-app="platform"] .coach-bottom-nav{
+  position:fixed;left:50%;transform:translateX(-50%);
+  bottom:0;width:min(390px,100vw);
+  display:flex;
+  background:rgba(255,255,255,.88);
+  border-top:1px solid var(--border);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  z-index:10;
+  padding:10px 0 12px;
+  padding-bottom:max(12px, env(safe-area-inset-bottom));
+}
+body[data-app="platform"] .coach-bottom-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+  font-size:11px;font-weight:500;
+  color:var(--muted-foreground);
+  cursor:pointer;padding:2px 0;
+}
+body[data-app="platform"] .coach-bottom-item.active{color:var(--brand)}
+body[data-app="platform"] .coach-bottom-icon{width:22px;height:22px;display:flex;align-items:center;justify-content:center}
+body[data-app="platform"] .coach-bottom-icon svg{width:20px;height:20px}
+
+/* Toast / dialog */
+body[data-app="platform"] .sheet-mask{display:block}
+body[data-app="platform"] .op-dialog{background:var(--surface);border:1px solid var(--border);border-radius:18px;color:var(--foreground);box-shadow:0 18px 36px rgba(16,24,40,.12);padding:18px}
+body[data-app="platform"] .op-head{display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin-bottom:18px;color:var(--foreground)}
+body[data-app="platform"] .op-close{font-size:30px;font-weight:300;cursor:pointer}
+body[data-app="platform"] .op-btn{height:42px;background:var(--muted);border:1px solid var(--border);color:var(--foreground);width:100%;margin:7px 0;font-size:15px;border-radius:12px}
+body[data-app="platform"] .op-btn.op-danger{background:rgba(239,68,68,0.08);color:var(--destructive);border:1px solid rgba(239,68,68,0.15)}
 
 /* ========== USER THEME (Light-Luxury Coral) ========== */
 body[data-app="user"]{
@@ -954,3 +1083,130 @@ body[data-app="user"] .booking-empty{padding:48px 16px;text-align:center;color:v
 html{overflow-x:hidden;scrollbar-width:none}
 html::-webkit-scrollbar{display:none}
 body::-webkit-scrollbar{display:none}
+
+/* ========== 全局收入/支出卡片样式（PlatformDetail / 分账明细抽屉复用） ========== */
+.income-flow-card,
+.expense-flow-card {
+  background: color-mix(in srgb, var(--surface) 82%, var(--muted));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 12px 11px;
+}
+
+.income-flow-head,
+.expense-flow-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.income-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.channel-badge {
+  flex: none;
+  min-height: 22px;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.channel-badge.meituan {
+  background: #FFD100;
+  color: #111;
+}
+
+.channel-badge.douyin {
+  background: #111;
+  color: #fff;
+}
+
+.channel-badge.miniprogram {
+  background: #16A34A;
+  color: #fff;
+}
+
+.income-order-title,
+.expense-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--foreground);
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.income-flow-amount,
+.expense-flow-amount {
+  flex: none;
+  color: var(--foreground);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.expense-flow-amount {
+  color: var(--destructive);
+}
+
+.income-flow-meta,
+.expense-meta,
+.expense-desc {
+  margin-top: 7px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+
+.expense-desc {
+  margin-top: 6px;
+}
+
+.expense-flow-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.expense-status-tag {
+  flex: none;
+  min-height: 23px;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.expense-status-tag.approved {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.expense-status-tag.pending {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.expense-status-tag.rejected {
+  background: color-mix(in srgb, var(--destructive) 10%, var(--surface));
+  color: var(--destructive);
+}

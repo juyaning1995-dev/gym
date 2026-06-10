@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"></head><body>
+<script>
+var P='coachSplitProject_';
+function L(k,fb){ try{ var v=localStorage.getItem(P+k); return v?JSON.parse(v):fb; }catch(e){ return fb; } }
+function S(k,v){ localStorage.setItem(P+k,JSON.stringify(v)); }
+
+var courses=L('courses',[]);
+var activeCourses=courses.filter(function(c){return c.status==='已上架'});
+if(!activeCourses.length){location.href='/coach-app/user';throw new Error('no course');}
+
+var now=new Date().toISOString();
+var today=new Date().toISOString().slice(0,10);
+var tomorrow=new Date(Date.now()+86400000).toISOString().slice(0,10);
+var yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);
+var dayBefore=new Date(Date.now()-2*86400000).toISOString().slice(0,10);
+var nextWeek=new Date(Date.now()+7*86400000).toISOString().slice(0,10);
+
+var c1=activeCourses[0];
+var c2=activeCourses[1]||activeCourses[0];
+
+var bookings=[
+  {id:'bk-1',courseName:c1.name,coachName:'王美丽',store:'大明湖店',date:tomorrow,start:'09:00',end:'10:00',createdAt:new Date(Date.now()-3600000).toISOString(),status:'待上课',scheduleId:'sch-1',bookingId:'bk-1',productId:'p1',phone:'188****0000',name:'小明',time:'用户端预约',source:'user',isCurrentUser:true,courseId:c1.id},
+  {id:'bk-2',courseName:c2.name||c1.name,coachName:'王美丽',store:'大明湖店',date:today,start:'10:00',end:'11:00',createdAt:new Date(Date.now()-7200000).toISOString(),status:'上课中',scheduleId:'sch-2',bookingId:'bk-2',productId:'p2',phone:'188****0000',name:'小明',time:'用户端预约',source:'user',isCurrentUser:true,courseId:c2.id||c1.id},
+  {id:'bk-3',courseName:c1.name,coachName:'王美丽',store:'大明湖店',date:today,start:'14:00',end:'15:00',createdAt:new Date(Date.now()-86400000).toISOString(),status:'待学员确认完课',scheduleId:'sch-3',bookingId:'bk-3',productId:'p3',phone:'188****0000',name:'小明',time:'用户端预约',source:'user',isCurrentUser:true,courseId:c1.id},
+  {id:'bk-4',courseName:c2.name||c1.name,coachName:'王美丽',store:'大明湖店',date:today,start:'16:00',end:'17:00',createdAt:new Date(Date.now()-172800000).toISOString(),status:'待教练处理取消',cancelRequestedAt:new Date(Date.now()-3600000).toISOString(),scheduleId:'sch-4',bookingId:'bk-4',productId:'p4',phone:'188****0000',name:'小明',time:'用户端预约',source:'user',isCurrentUser:true,courseId:c2.id||c1.id},
+  {id:'bk-5',courseName:c1.name,coachName:'王美丽',store:'大明湖店',date:yesterday,start:'08:00',end:'09:00',createdAt:new Date(Date.now()-259200000).toISOString(),completedAt:new Date(Date.now()-86400000).toISOString(),status:'已完课',scheduleId:'sch-5',bookingId:'bk-5',productId:'p5',phone:'188****0000',name:'小明',time:'用户端预约',source:'user',isCurrentUser:true,courseId:c1.id},
+  {id:'bk-6',courseName:c2.name||c1.name,coachName:'王美丽',store:'大明湖店',date:yesterday,start:'15:00',end:'16:00',createdAt:new Date(Date.now()-345600000).toISOString(),completedAt:new Date(Date.now()-172800000).toISOString(),status:'已取消',scheduleId:'sch-6',bookingId:'bk-6',productId:'p6',phone:'188****0000',name:'小明',time:'用户端预约',source:'user',isCurrentUser:true,courseId:c2.id||c1.id},
+  {id:'bk-7',courseName:c1.name,coachName:'王美丽',store:'大明湖店',date:dayBefore,start:'11:00',end:'12:00',createdAt:new Date(Date.now()-432000000).toISOString(),completedAt:new Date(Date.now()-259200000).toISOString(),status:'未到场',scheduleId:'sch-7',bookingId:'bk-7',productId:'p7',phone:'188****0000',name:'小明',time:'用户端预约',source:'user',isCurrentUser:true,courseId:c1.id}
+];
+
+S('userBookings',bookings);
+
+var params=new URLSearchParams(location.search);
+var tab=params.get('tab')||'all';
+var hash=location.hash||'';
+location.href='/coach-app/user/bookings?tab='+tab+hash;
+</script>
+</body></html>

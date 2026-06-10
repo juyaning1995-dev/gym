@@ -20,8 +20,6 @@ const form = reactive({
 const isEdit = ref(false)
 const formTitle = ref('新增课程')
 const btnText = ref('创建')
-const showAudit = ref(false)
-
 const limitRow = ref(false)
 const minuteRow = ref(true)
 const giftHoursRow = ref(true)
@@ -47,21 +45,6 @@ function submit() {
   const result = coach.submitCourse(data)
   window.__toast?.(result.msg)
   remove('coach_courseDraft')
-  if (result.needAudit) setTimeout(() => { showAudit.value = true }, 450)
-  else router.push('/coach/courses')
-}
-
-function auditPass() {
-  coach.auditPass()
-  showAudit.value = false
-  window.__toast?.('审核通过，课程已上架')
-  router.push('/coach/courses')
-}
-
-function auditReject() {
-  coach.auditReject()
-  showAudit.value = false
-  window.__toast?.('已驳回')
   router.push('/coach/courses')
 }
 
@@ -124,16 +107,6 @@ onMounted(() => {
       <button class="orange-btn" @click="submit">{{ btnText }}</button>
     </div>
 
-    <!-- Audit Mask -->
-    <div v-if="showAudit" class="sheet-mask">
-      <div class="audit-dialog">
-        <div class="audit-title">课程审核演示</div>
-        <div class="audit-text">课程已创建并进入「待审核」。为了演示完整流程，可以直接模拟平台审核结果。</div>
-        <div class="audit-actions">
-          <button @click="auditReject">驳回</button>
-          <button @click="auditPass">通过</button>
-        </div>
-      </div>
-    </div>
+    <!-- Audit removed: courses now go to store audit queue -->
   </div>
 </template>

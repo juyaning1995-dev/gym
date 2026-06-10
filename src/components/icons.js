@@ -22,5 +22,7 @@ export const icons = {
   signal: `<svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><rect x="0.5" y="7.5" width="3" height="4" rx="0.5"/><rect x="4.5" y="4.5" width="3" height="7" rx="0.5"/><rect x="8.5" y="1.5" width="3" height="10" rx="0.5"/><rect x="12.5" y="0.5" width="3" height="11" rx="0.5"/></svg>`,
   battery: `<svg viewBox="0 0 27 12" fill="none"><rect x="0" y="0" width="23" height="12" rx="2.5" stroke="currentColor" stroke-width="1"/><rect x="24" y="3.5" width="2.5" height="5" rx="1" fill="currentColor"/><rect x="2" y="2" width="17" height="8" rx="1" fill="currentColor"/></svg>`,
 
-  search: `<svg ${c} stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg>`
+  search: `<svg ${c} stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg>`,
+
+  reimburse: `<svg ${c}><path d="M6 4h12l2 3H4l2-3Z"/><path d="M4 7v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7"/><path d="M9 11h6M9 14h4"/></svg>`
 }
